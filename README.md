@@ -2,7 +2,9 @@
 
 Portfolio page and live demo: https://miksjas-telemetry.azurewebsites.net/ (free Azure tier, so the first request after a quiet spell can be slow). The same page is mirrored on GitHub Pages: https://miksjas.github.io/portfolio/
 
-Live read-only API: https://miksjas-telemetry.azurewebsites.net/api/devices
+Interactive API explorer (try the endpoints in the browser): https://miksjas-telemetry.azurewebsites.net/demo
+
+OpenAPI description: https://miksjas-telemetry.azurewebsites.net/openapi/v1.json
 
 A small ASP.NET Core API for registering devices and storing their sensor readings. It can also summarise a device's readings over a time range (count, min, max, average).
 

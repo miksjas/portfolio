@@ -53,12 +53,12 @@
 
   <h2>Device Telemetry API</h2>
   <p>A small API I wrote to practise the kind of work I do at my job. Devices are registered, they post readings, and you can ask for a summary of a device's readings (count, minimum, maximum, average) over a time range.</p>
-  <p>There's a live, read-only copy you can poke at: <a href="https://miksjas-telemetry.azurewebsites.net/api/devices">the device list</a> and <a href="https://miksjas-telemetry.azurewebsites.net/api/devices/1/readings/summary">a summary for one device</a>. It runs on Azure's free tier, so the first request after a quiet spell can take a few seconds. It comes with sample data, and anything that tries to change data gets a 403.</p>
+  <p>There's a live copy you can try in the browser: <a href="https://miksjas-telemetry.azurewebsites.net/demo">open the API explorer</a>, pick an endpoint and press Send. It runs on Azure's free tier, so the first load after a quiet spell can take a few seconds. It comes with sample data and is read-only: anything that tries to change data gets a 403.</p>
   <p>A few things worth knowing:</p>
   <ul>
     <li>Writes go through Entity Framework Core. The summary is a single SQL query run with Dapper, because loading every reading just to average them would be wasteful.</li>
     <li>It runs on SQLite locally and in the tests, and on PostgreSQL in Docker Compose. I ran it against both.</li>
-    <li>There are 21 tests: unit tests for the input validation, and integration tests that start the real API. GitHub Actions builds it, runs the tests and builds the Docker image on every push.</li>
+    <li>There are more than 30 tests: unit tests for the input validation, and integration tests that start the real API. GitHub Actions builds it, runs the tests and builds the Docker image on every push.</li>
   </ul>
   <p>What it doesn't do: there's no authentication, and it creates the database schema on startup instead of using migrations. It's a demo, not a product.</p>
   <p><a href="https://github.com/miksjas/portfolio">Source code on GitHub</a></p>
