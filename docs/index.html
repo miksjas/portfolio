@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikołaj Jasiński – .NET Developer</title>
+<meta name="description" content="Portfolio of Mikołaj Jasiński, a C# / .NET backend developer: REST APIs, SQL databases, Docker and CI/CD.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f7fb;
+    --text: #1b1f27;
+    --muted: #5b6472;
+    --accent: #0b5cab;
+    --rule: #d5dae1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218;
+      --surface: #171c25;
+      --text: #e8ebf0;
+      --muted: #9aa3b2;
+      --accent: #6db3ff;
+      --rule: #2a3140;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 32px; border-bottom: 1px solid var(--rule); }
+  h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+  .role { margin: 8px 0 0; color: var(--accent); font-weight: 600; font-size: 1.15rem; }
+  .meta { margin: 6px 0 20px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 8px 16px; border: 1px solid var(--accent);
+    border-radius: 8px; color: var(--accent); text-decoration: none; font-weight: 600;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--accent); color: var(--bg); }
+  section { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { margin: 0 0 16px; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skills h3 { margin: 0 0 4px; font-size: 0.95rem; }
+  .skills p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.25rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; padding: 0; list-style: none; }
+  .tags li { padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.85rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 12px 0 16px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.85rem; }
+  pre { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0 0 16px; }
+  .table-wrap { overflow-x: auto; }
+  footer { padding: 24px 0 48px; color: var(--muted); font-size: 0.9rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Mikołaj Jasiński</h1>
+    <p class="role">.NET / C# Backend Developer</p>
+    <p class="meta">Katowice, Poland</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/miksjas">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mikolaj-jasinski-a41503181">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>About</h2>
+    <p>I build backend services in C# and .NET: REST APIs in ASP.NET Core, data access with Entity Framework Core and Dapper, and relational databases (SQL Server and PostgreSQL). I care about stable, well-tested code, and I work with Docker, CI/CD and cloud tooling.</p>
+    <p>My day-to-day work is software for industrial, laboratory and medical devices, where devices exchange data with external systems and stability matters.</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Backend</h3><p>C#, .NET, ASP.NET Core, REST APIs, Entity Framework Core, Dapper, LINQ</p></div>
+      <div><h3>Databases</h3><p>SQL, MS SQL Server (T-SQL), PostgreSQL</p></div>
+      <div><h3>Cloud and DevOps</h3><p>Docker, Kubernetes, Azure, GitHub Actions, Git, Linux</p></div>
+      <div><h3>Testing</h3><p>xUnit, unit and integration tests</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Project</h2>
+    <div class="card">
+      <h3>Device Telemetry API</h3>
+      <p>A small ASP.NET Core Web API for registering devices and collecting their sensor readings, with a summary endpoint (count, min, max and average over a time range). It mirrors the device-to-backend data exchange I work on professionally.</p>
+      <ul class="tags">
+        <li>C# / .NET 9</li>
+        <li>ASP.NET Core</li>
+        <li>EF Core</li>
+        <li>Dapper</li>
+        <li>PostgreSQL</li>
+        <li>xUnit</li>
+        <li>Docker</li>
+        <li>GitHub Actions</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>POST</td><td><code>/api/devices</code></td><td>Register a device</td></tr>
+            <tr><td>GET</td><td><code>/api/devices</code></td><td>List devices</td></tr>
+            <tr><td>POST</td><td><code>/api/devices/{id}/readings</code></td><td>Add a reading</td></tr>
+            <tr><td>GET</td><td><code>/api/devices/{id}/readings/summary</code></td><td>Count, min, max and average for a time range</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre>{
+  "deviceId": 1,
+  "count": 3,
+  "min": 10,
+  "max": 30,
+  "average": 20
+}</pre>
+      <p>Highlights: EF Core for writes and Dapper for the aggregate query, SQLite for local runs and tests with PostgreSQL in Docker Compose, unit and integration tests, and a CI pipeline that builds, tests and builds the Docker image.</p>
+      <a class="btn" href="https://github.com/miksjas/portfolio">View the source on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; Mikołaj Jasiński</div>
+</footer>
+</body>
+</html>
