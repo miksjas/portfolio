@@ -2,13 +2,15 @@
 
 Portfolio page: https://miksjas.github.io/portfolio/
 
+Live read-only demo: https://miksjas-telemetry.azurewebsites.net/api/devices (free Azure tier, so the first request after a quiet spell can be slow).
+
 A small ASP.NET Core API for registering devices and storing their sensor readings. It can also summarise a device's readings over a time range (count, min, max, average).
 
 I wrote it to practise the kind of work I do at my job, where devices send data to a backend over REST.
 
 ## Stack
 
-C# on .NET 9, ASP.NET Core minimal APIs, Entity Framework Core, Dapper, PostgreSQL (SQLite for local runs and tests), xUnit, Docker and GitHub Actions.
+C# on .NET 10, ASP.NET Core minimal APIs, Entity Framework Core, Dapper, PostgreSQL (SQLite for local runs and tests), xUnit, Docker and GitHub Actions.
 
 ## How it's put together
 
@@ -58,6 +60,15 @@ curl -X POST http://localhost:8080/api/devices/1/readings -H "Content-Type: appl
   -d '{"value":21.5,"unit":"C"}'
 curl http://localhost:8080/api/devices/1/readings/summary
 ```
+
+## Demo mode
+
+The hosted copy runs with two settings turned on:
+
+- `Demo:ReadOnly=true`: GET requests work, anything else gets a 403.
+- `Demo:SeedSampleData=true`: an empty database is filled with three devices and a day of readings on startup.
+
+It runs on the Azure App Service free tier with SQLite on the app's local disk, so the data is recreated every time the app restarts.
 
 ## Limitations
 

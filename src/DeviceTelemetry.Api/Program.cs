@@ -19,9 +19,31 @@ builder.Services.AddDbContext<TelemetryDbContext>(options =>
 var app = builder.Build();
 
 // EnsureCreated keeps this demo small. A production service would use EF Core migrations instead.
+var readOnlyDemo = builder.Configuration.GetValue<bool>("Demo:ReadOnly");
+var seedSampleData = builder.Configuration.GetValue<bool>("Demo:SeedSampleData");
+
 using (var scope = app.Services.CreateScope())
 {
-    scope.ServiceProvider.GetRequiredService<TelemetryDbContext>().Database.EnsureCreated();
+    var db = scope.ServiceProvider.GetRequiredService<TelemetryDbContext>();
+    db.Database.EnsureCreated();
+    if (seedSampleData)
+        await SampleData.SeedAsync(db);
+}
+
+if (readOnlyDemo)
+{
+    // Public demo: reads are allowed, anything that would change data is refused.
+    app.Use(async (context, next) =>
+    {
+        if (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+        {
+            await next();
+            return;
+        }
+
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        await context.Response.WriteAsJsonAsync(new { error = "This demo is read-only." });
+    });
 }
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
