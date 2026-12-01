@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikołaj Jasiński</title>
+<meta name="description" content="Mikołaj Jasiński, backend developer working in C# and .NET.">
+<style>
+  :root {
+    --bg: #fdfdfc;
+    --text: #1c1c1c;
+    --muted: #666;
+    --link: #0b57a4;
+    --rule: #e2e2e0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414;
+      --text: #e6e6e3;
+      --muted: #9a9a96;
+      --link: #7db4f0;
+      --rule: #2e2e2c;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 18px/1.65 Georgia, "Times New Roman", serif;
+  }
+  main { max-width: 38rem; margin: 0 auto; padding: 56px 20px 72px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; font-weight: 700; }
+  h2 { font-size: 1.2rem; margin: 48px 0 12px; }
+  p { margin: 0 0 16px; }
+  .sub { color: var(--muted); margin-bottom: 8px; }
+  a { color: var(--link); }
+  ul { padding-left: 1.2rem; margin: 0 0 16px; }
+  li { margin-bottom: 8px; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0 0; }
+  .small { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mikołaj Jasiński</h1>
+  <p class="sub">Backend developer, C# and .NET. Katowice, Poland.</p>
+  <p><a href="https://github.com/miksjas">GitHub</a> &middot; <a href="https://www.linkedin.com/in/mikolaj-jasinski-a41503181">LinkedIn</a></p>
+
+  <h2>About</h2>
+  <p>I write backend code, mostly in C# and .NET. At work that means REST APIs and desktop tools for industrial and medical devices, so a lot of my time goes into getting devices to exchange data with other systems without surprises.</p>
+  <p>Before that I did cloud and Docker deployment work, and before that software testing.</p>
+  <p>Day to day I use ASP.NET Core, Entity Framework Core and Dapper, SQL Server and PostgreSQL, Docker, Kubernetes, Azure and GitHub Actions, and xUnit for tests.</p>
+
+  <h2>Device Telemetry API</h2>
+  <p>A small API I wrote to practise the kind of work I do at my job. Devices are registered, they post readings, and you can ask for a summary of a device's readings (count, minimum, maximum, average) over a time range.</p>
+  <p>There's a live, read-only copy you can poke at: <a href="https://miksjas-telemetry.azurewebsites.net/api/devices">the device list</a> and <a href="https://miksjas-telemetry.azurewebsites.net/api/devices/1/readings/summary">a summary for one device</a>. It runs on Azure's free tier, so the first request after a quiet spell can take a few seconds. It comes with sample data, and anything that tries to change data gets a 403.</p>
+  <p>A few things worth knowing:</p>
+  <ul>
+    <li>Writes go through Entity Framework Core. The summary is a single SQL query run with Dapper, because loading every reading just to average them would be wasteful.</li>
+    <li>It runs on SQLite locally and in the tests, and on PostgreSQL in Docker Compose. I ran it against both.</li>
+    <li>There are 21 tests: unit tests for the input validation, and integration tests that start the real API. GitHub Actions builds it, runs the tests and builds the Docker image on every push.</li>
+  </ul>
+  <p>What it doesn't do: there's no authentication, and it creates the database schema on startup instead of using migrations. It's a demo, not a product.</p>
+  <p><a href="https://github.com/miksjas/portfolio">Source code on GitHub</a></p>
+
+  <hr>
+  <p class="small">Mikołaj Jasiński</p>
+</main>
+</body>
+</html>

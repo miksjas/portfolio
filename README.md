@@ -1,8 +1,8 @@
 # Device Telemetry API
 
-Portfolio page: https://miksjas.github.io/portfolio/
+Portfolio page and live demo: https://miksjas-telemetry.azurewebsites.net/ (free Azure tier, so the first request after a quiet spell can be slow). The same page is mirrored on GitHub Pages: https://miksjas.github.io/portfolio/
 
-Live read-only demo: https://miksjas-telemetry.azurewebsites.net/api/devices (free Azure tier, so the first request after a quiet spell can be slow).
+Live read-only API: https://miksjas-telemetry.azurewebsites.net/api/devices
 
 A small ASP.NET Core API for registering devices and storing their sensor readings. It can also summarise a device's readings over a time range (count, min, max, average).
 
@@ -18,6 +18,7 @@ C# on .NET 10, ASP.NET Core minimal APIs, Entity Framework Core, Dapper, Postgre
 - The summary endpoint uses Dapper with one aggregate SQL query, so it doesn't load every reading into memory.
 - The database provider is picked by configuration: SQLite by default, PostgreSQL in Docker Compose.
 - Tests: unit tests for input validation, and integration tests that start the real API with `WebApplicationFactory`.
+- The app also serves the portfolio page from `wwwroot/index.html` at `/`. `docs/index.html` is a copy for GitHub Pages, and a test fails if the two ever differ.
 - CI builds the project, runs the tests and builds the Docker image.
 
 ## Running it

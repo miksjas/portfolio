@@ -46,6 +46,10 @@ if (readOnlyDemo)
     });
 }
 
+// Serves the portfolio page (wwwroot/index.html) at the site root, next to the API.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 var devices = app.MapGroup("/api/devices");
