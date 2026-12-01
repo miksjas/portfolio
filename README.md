@@ -2,34 +2,37 @@
 
 Portfolio page: https://miksjas.github.io/portfolio/
 
-A small ASP.NET Core Web API for registering devices and collecting their sensor readings, with a summary endpoint (count, min, max, average over a time range).
+A small ASP.NET Core API for registering devices and storing their sensor readings. It can also summarise a device's readings over a time range (count, min, max, average).
 
-It is a compact demo of the stack I work with: **C# / .NET 9, ASP.NET Core minimal APIs, Entity Framework Core, Dapper, PostgreSQL, xUnit, Docker and GitHub Actions**. It was inspired by the device-to-backend data exchange I do at work.
+I wrote it to practise the kind of work I do at my job, where devices send data to a backend over REST.
 
-## What it shows
+## Stack
 
-- **REST API** with proper status codes (201 with `Location`, 400, 404, 409).
-- **EF Core** for writes and simple reads (`Devices`, `Readings`, indexes, a unique device name).
-- **Dapper** for the aggregate read, one SQL query instead of loading entities.
-- **Two database providers** chosen by configuration: SQLite for local runs and tests, PostgreSQL for Docker.
-- **Tests (xUnit):** unit tests for validation and integration tests that start the real API with `WebApplicationFactory`.
-- **Docker and Docker Compose** with a PostgreSQL health check, and **GitHub Actions** CI that builds, tests and builds the image.
+C# on .NET 9, ASP.NET Core minimal APIs, Entity Framework Core, Dapper, PostgreSQL (SQLite for local runs and tests), xUnit, Docker and GitHub Actions.
 
-## Run it
+## How it's put together
 
-Locally (SQLite, creates `telemetry.db` next to the app):
+- Writes and simple reads use EF Core.
+- The summary endpoint uses Dapper with one aggregate SQL query, so it doesn't load every reading into memory.
+- The database provider is picked by configuration: SQLite by default, PostgreSQL in Docker Compose.
+- Tests: unit tests for input validation, and integration tests that start the real API with `WebApplicationFactory`.
+- CI builds the project, runs the tests and builds the Docker image.
+
+## Running it
+
+Locally, with SQLite (creates `telemetry.db` next to the app):
 
 ```bash
 dotnet run --project src/DeviceTelemetry.Api
 ```
 
-With Docker (PostgreSQL), API on `http://localhost:8080`:
+With Docker and PostgreSQL, API on `http://localhost:8080`:
 
 ```bash
 docker compose up --build
 ```
 
-Run the tests:
+Tests:
 
 ```bash
 dotnet test
@@ -37,14 +40,14 @@ dotnet test
 
 ## Endpoints
 
-| Method | Path | Description |
+| Method | Path | What it does |
 |---|---|---|
 | GET | `/health` | Health check |
-| POST | `/api/devices` | Register a device `{ "name": "press-01", "location": "Hall A" }` |
+| POST | `/api/devices` | Register a device: `{ "name": "press-01", "location": "Hall A" }` |
 | GET | `/api/devices` | List devices |
 | GET | `/api/devices/{id}` | Get one device |
-| POST | `/api/devices/{id}/readings` | Add a reading `{ "value": 21.5, "unit": "C", "recordedAt": "2026-01-01T10:00:00Z" }` (`recordedAt` is optional) |
-| GET | `/api/devices/{id}/readings/summary?from=&to=` | Count, min, max and average of readings in a range (default: last 24 hours) |
+| POST | `/api/devices/{id}/readings` | Add a reading: `{ "value": 21.5, "unit": "C", "recordedAt": "2026-01-01T10:00:00Z" }` (`recordedAt` is optional) |
+| GET | `/api/devices/{id}/readings/summary?from=&to=` | Count, min, max and average over a range (last 24 hours by default) |
 
 Example:
 
@@ -56,8 +59,8 @@ curl -X POST http://localhost:8080/api/devices/1/readings -H "Content-Type: appl
 curl http://localhost:8080/api/devices/1/readings/summary
 ```
 
-## Design notes and limitations
+## Limitations
 
-- The schema is created with `EnsureCreated()` to keep the demo small. A real service would use EF Core migrations.
-- There is no authentication or rate limiting, since this is a demo.
-- Readings are stored in UTC.
+- The schema is created on startup with `EnsureCreated()`. A real service would use EF Core migrations.
+- There's no authentication or rate limiting.
+- Timestamps are stored in UTC.
